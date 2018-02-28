@@ -12,7 +12,6 @@ https://github.com/kubernetes/charts/tree/master/stable/wordpress/templates
 
 https://kubernetes.io/docs/tutorials/stateful-application/mysql-wordpress-persistent-volume/
 
-
 NGINX SECRET
 
 kubectl create secret generic mysecret --from-file auth --namespace=monitoring
@@ -20,6 +19,11 @@ kubectl create secret generic mysecret --from-file auth --namespace=monitoring
 DEBUG EVENTS 
 
 kubectl get events -w
+
+# Disable swap
+
+sudo sed -i.bak '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
+
 
 # Command
 ## Cluster 
