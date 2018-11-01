@@ -80,3 +80,12 @@ cat /etc/docker/daemon.json
   "exec-opts": ["native.cgroupdriver=cgroupfs"]
 }
 ```
+
+# Get Certificate
+
+In /etc/kubernetes/admin.conf , get the client-certificate-data lets say CERT.
+
+```
+export ca=CERT
+echo $ca |  base64 -d > toto.crt
+```
